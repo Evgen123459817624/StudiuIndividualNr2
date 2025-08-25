@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="purchase.css">
+    <script src="https://kit.fontawesome.com/8e19241979.js" crossorigin="anonymous"></script>
+    <title>Purchase</title>
+
+    <!-- Varela Round -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Slab:wght@100..900&family=Varela+Round&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrapper">
+        <h2>Etapa finală</h2>
+        <div class="adress">
+            <div class="left">
+                <h3>Adresa Livrare</h3>
+                <div class="row">
+                    <div>Regiune</div>
+                    <input type="text" placeholder="ex: Ciocana">
+                </div>
+                <div class="row">
+                    <div>Adresa</div>
+                    <input type="text" placeholder="ex: str. Ștefan cel Mare">
+                </div>
+                <div class="row">
+                    <div>Număr Casă</div>
+                    <input type="text">
+                </div>
+                <div class="row">
+                    <div>Apartament</div>
+                    <input type="text">
+                </div>
+            </div>
+            <div class="right">
+                <div class="row">
+                    <div>Scara</div>
+                    <input type="text">
+                </div>
+                <div class="row">
+                    <div>Etajul</div>
+                    <input type="text">
+                </div>
+                <div class="row">
+                    <div>Alege modalitatea de plată</div>
+                    <select name="" id="pay-method">
+                        <option value="">Achitare Online</option>
+                        <option value="">Achitare la livrare Cash</option>
+                        <option value="">Achitare la livrare Cash</option>
+                        <option value="">Transfer bancar prealabil</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <textarea id="input-mesaj" placeholder="Mesajul dvs."></textarea>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="row-sum">
+            <span>Total spre achitare: </span>
+            <div class="total-sum"></div>
+        </div>
+        <button class="btn-confirm" onclick="confirm()">Confirm</button>
+
+        <script>
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let totalSum = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+            document.getElementsByClassName("total-sum")[0].textContent = totalSum.toFixed(2);
+
+            function confirm() {
+                localStorage.setItem("cart", JSON.stringify([]));
+
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                let totalSum = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+                document.getElementsByClassName("total-sum")[0].textContent = totalSum.toFixed(2);
+
+                alert("Vă mulțumim pentru achiziție! 🛒✅");
+                location.reload();
+            }
+
+        </script>
+    </div>
+</body>
+
+</html>

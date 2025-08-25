@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main-page.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://kit.fontawesome.com/8e19241979.js" crossorigin="anonymous"></script>
+    <title>Document</title>
+
+    <!-- Varela Round -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Slab:wght@100..900&family=Varela+Round&display=swap"
+        rel="stylesheet">
+
+</head>
+<body">
+    <div class="wrapper">
+        <div class="first-row">
+            <div class="first-item">
+                <ul>
+                    <li><a href="">About Us</a></li>
+                    <li>
+                        <hr>
+                    </li>
+                    <li><a href="">My Account</a></li>
+                    <li>
+                        <hr>
+                    </li>
+                    <li><a href="">Wishlist</a></li>
+                    <li>
+                        <hr>
+                    </li>
+                    <li><a href="">Order Tracking</a></li>
+                </ul>
+            </div>
+            <div class="second-item">
+                <span>100% Secure delivery without contacting the courier</span>
+            </div>
+            <div class="third-item">
+                <ul>
+                    <li><span>Need help? Call Us: <a class="nr-tel" href="">+ 1800 900</a></span></li>
+                    <li>
+                        <hr>
+                    </li>
+                    <li>
+                        <select class="language-selector">
+                            <option>ENG</option>
+                            <option>ROU</option>
+                            <option>PYC</option>
+                        </select>
+                    </li>
+                    <li>
+                        <hr>
+                    </li>
+                    <li>
+                        <select class="value-selector">
+                            <option>USD</option>
+                            <option>MDL</option>
+                            <option>RON</option>
+                            <option>EURO</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="line-across">
+        <div class="header">
+            <div class="logo">
+                <img src="Header → Link → logo.svg.png" alt="">
+            </div>
+            <div class="search-bar">
+                <select name="" id="category-selector" class="category-selector">
+                    <option>All Categories</option>
+                    <option>Milks & Dairies</option>
+                    <option>Clothing</option>
+                    <option>Fresh Food</option>
+                    <option>Pet Foods</option>
+                    <option>Backing Material</option>
+                </select>
+                <hr>
+                <input type="text" placeholder="Search for items..." class="item-searched" id="item-searched"
+                    oninput="search()">
+                <div class="glass" onclick="search()"> <i class="fa-solid fa-magnifying-glass"></i> </div>
+            </div>
+            <div class="location-selector">
+                <i class="fa-solid fa-location-dot"></i>
+                <select>
+                    <option selected disabled>Your Location</option>
+                    <option value="balti">Bălți</option>
+                    <option value="bucuresti">București</option>
+                    <option value="chisinau">Chișinău</option>
+                    <option value="iasi">Iași</option>
+                </select>
+            </div>
+            <ul>
+                <li>
+                    <a href="" class="item">
+                        <div class="compare-counter">1</div>
+                        <i class="fa-solid fa-arrows-spin"></i>
+                        <span>Compare</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="wishlist.html" class="item">
+                        <div class="wishlist-counter">1</div>
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Wishlist</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="cart.html" class="item btn-cart">
+                        <div class="cart-counter">1</div>
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span>Cart</span>
+                    </a>
+
+                </li>
+                <li>
+                    <a href="" class="item">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Account</span>
+                    </a>
+                </li>
+                <li class="dark-mode-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="toggle-dark-mode">
+                        <span class="slider round"></span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+        <hr class="line-across">
+        <div class="menu">
+            <div onclick="show_entire_list()" class="btn-browse-all">
+                <i class="fa-solid fa-table-cells-large"></i>
+                &nbsp;&nbsp;Browse All Categories &nbsp;
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href=""></a><i class="fa-solid fa-fire"></i>Deals</li>
+                    <li><a href=""></a>Home <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>About</li>
+                    <li><a href=""></a>Shop <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>Vendors <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>Mega Menu <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>Blog <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>Pages <i class="fa-solid fa-chevron-down"></i></li>
+                    <li><a href=""></a>Contact</li>
+                </ul>
+                <a class="contacts" href="">
+                    <i class="fa-solid fa-headphones"></i>
+                    <div class="text">
+                        <span class="green">1900 - 888</span>
+                        <span>24/7 Support Center</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <hr class="line-across">
+        <div class="img-leaves">
+            <div class="left">
+                <span class="snack">Snack</span>
+                <div>
+                    <span class="color-green"><i class="fa-solid fa-house"></i> Home</span> &nbsp; <i
+                        class="fa-solid fa-angle-right"></i> &nbsp; Shop &nbsp; <i class="fa-solid fa-angle-right"></i>
+                    &nbsp; Snack
+                </div>
+            </div>
+            <ul class="searchings">
+                <li><i class="fa-solid fa-xmark"></i> Cabbage</li>
+                <li><i class="fa-solid fa-xmark"></i> Broccoli</li>
+                <li><i class="fa-solid fa-xmark"></i> Artichoke</li>
+                <li><i class="fa-solid fa-xmark"></i> Celery</li>
+                <li><i class="fa-solid fa-xmark"></i> Spinach</li>
+            </ul>
+        </div>
+        <div class="category">
+            <span>Category</span>
+            <hr>
+            <div class="category-list">
+                <div class="category-list-item" onclick="sortBy('Milks & Dairies')">
+                    <img src="category1.png" alt="">
+                    <span>Milks & Dairies</span>
+                    <div class="category-quantity">1</div>
+                </div>
+                <div class="category-list-item" onclick="sortBy('Clothing')">
+                    <img src="category2.png" alt="">
+                    <span>Clothing</span>
+                    <div class="category-quantity">1</div>
+                </div>
+                <div class="category-list-item" onclick="sortBy('Pet Foods')">
+                    <img src="category3.png" alt="">
+                    <span>Pet Foods</span>
+                    <div class="category-quantity">1</div>
+                </div>
+                <div class="category-list-item" onclick="sortBy('Backing Material')">
+                    <img src="category4.png" alt="">
+                    <span>Backing Material</span>
+                    <div class="category-quantity">1</div>
+                </div>
+                <div class="category-list-item" onclick="sortBy('Fresh Food')">
+                    <img src="category5.png" alt="">
+                    <span>Fresh Food</span>
+                    <div class="category-quantity">1</div>
+                </div>
+            </div>
+        </div>
+        <div class="fill-by-price">
+            <span>Fill by price</span>
+            <hr>
+            <!-- slider -->
+            <div class="slider-container">
+                <div class="range-slider">
+                    <input type="range" id="min-range" min="0" max="100" value="0" step="10">
+                    <input type="range" id="max-range" min="0" max="100" value="100" step="10">
+                    <div id="slider-track" class="slider-track"></div>
+                </div>
+                <div class="price-values">
+                    <span>From: <strong id="min-value">$0</strong></span>
+                    <span>To: <strong id="max-value">$100</strong></span>
+                </div>
+            </div>
+            <!-- end of slider -->
+            <form action="" class="form1">
+                <div class="fill-by-price-section">
+                    <div class="titlu">Color</div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>Red</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>Green</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>Blue</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                </div>
+
+                <div class="fill-by-price-section">
+                    <div class="titlu">Item Condition</div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>New</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>Refurbished</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                    <div class="color-criteria">
+                        <input type="checkbox">
+                        <span>Used</span>
+                        <span class="nr-color-criteria">(1)</span>
+                    </div>
+                </div>
+                <div class="btn-filter" id="btn-filter" onclick="filter()"><i class="fa-solid fa-filter"></i> &nbsp;
+                    Filter</div>
+            </form>
+            <img src="varza.png" alt="">
+        </div>
+
+        <div class="new-products">
+            <span>New Products</span>
+            <hr>
+            <div class="new-products-items">
+                <!-- se va adauga din script -->
+            </div>
+        </div>
+
+        <!-- list of items -->
+        <div class="items-list">
+            <div class="nr-items-found">
+                We found <span class="nr-items-found-after-searching"> 0 </span> items for you!
+            </div>
+            <div class="show-sort">
+                <div class="show">
+                    <i class="fa-solid fa-table-cells-large"></i> &nbsp; Show:
+                    <select name="" id="show-nr">
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <div class="sort">
+                    <i class="fa-solid fa-arrow-up-short-wide"></i> &nbsp; Sort by:
+                    <select name="" id="">
+                        <option value=""> Featured </option>
+                        <!-- <option value=""> Featured </option>
+                        <option value=""> Featured </option>
+                        <option value=""> Featured </option>
+                        <option value=""> Featured </option> -->
+                    </select>
+                </div>
+            </div>
+            <div class="all-products" id="all-products">
+                <!-- to be added from te script -->
+            </div>
+            <div class="btns-navigation">
+                <!-- to be added from te script -->
+            </div>
+        </div>
+        <!-- end of list -->
+
+        <div class="deals-of-the-day">
+            <span>Deals Of The Day</span>
+            <div class="offers-of-the-day">
+                <div class="offer">
+                    <div class="days">
+                        <span class="number">426</span>
+                        <span>Days</span>
+                    </div>
+                    <div class="hours">
+                        <span class="number">7</span>
+                        <span>Hours</span>
+                    </div>
+                    <div class="days">
+                        <span class="number">33</span>
+                        <span>Mins</span>
+                    </div>
+                    <div class="sec">
+                        <span class="number">46</span>
+                        <span>Sec</span>
+                    </div>
+                    <div class="details">
+                        <!-- to be added from te script -->
+                    </div>
+                </div>
+                <div class="offer">
+                    <div class="days">
+                        <span class="number">822</span>
+                        <span>Days</span>
+                    </div>
+                    <div class="hours">
+                        <span class="number">7</span>
+                        <span>Hours</span>
+                    </div>
+                    <div class="days">
+                        <span class="number">33</span>
+                        <span>Mins</span>
+                    </div>
+                    <div class="sec">
+                        <span class="number">46</span>
+                        <span>Sec</span>
+                    </div>
+                    <div class="details">
+                        <!-- to be added from te script -->
+                    </div>
+                </div>
+                <div class="offer">
+                    <div class="days">
+                        <span class="number">1156</span>
+                        <span>Days</span>
+                    </div>
+                    <div class="hours">
+                        <span class="number">7</span>
+                        <span>Hours</span>
+                    </div>
+                    <div class="days">
+                        <span class="number">33</span>
+                        <span>Mins</span>
+                    </div>
+                    <div class="sec">
+                        <span class="number">46</span>
+                        <span>Sec</span>
+                    </div>
+                    <div class="details">
+                        <!-- to be added from te script -->
+                    </div>
+                </div>
+                <div class="offer">
+                    <div class="days">
+                        <span class="number">398</span>
+                        <span>Days</span>
+                    </div>
+                    <div class="hours">
+                        <span class="number">7</span>
+                        <span>Hours</span>
+                    </div>
+                    <div class="days">
+                        <span class="number">33</span>
+                        <span>Mins</span>
+                    </div>
+                    <div class="sec">
+                        <span class="number">46</span>
+                        <span>Sec</span>
+                    </div>
+                    <div class="details">
+                        <!-- to be added from te script -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="email-submit">
+            <div class="email-submit-text">
+                <h2>Stay home & get your daily needs from our shop</h2>
+                <span>Start You`r Daily Shopping with <span class="color-green"> Nest Mart</span> </span>
+                <form action="">
+                    <div class="insert">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <input type="text" placeholder="Your email address">
+                        <input type="button" value="Subscribe">
+                    </div>
+                </form>
+            </div>
+            <img class="image-worker"
+                src="man-is-collecting-fruits-and-vegetables-in-trolley-illustration-download-svg-png-gif-file-formats--apple-logo-delicious-fruit-vegetable-people-activity-pack-illustrations-8816649.webp"
+                alt="">
+        </div>
+
+        <div class="footer">
+            <div class="upper-section">
+                <div class="footer-coll bigger">
+                    <div> <img src="Header → Link → logo.svg.png" alt=""> </div>
+                    <span>Awesome grocery store website template</span>
+                    <br>
+                    <div class="footer-coll-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Adress: 5171 W Campbell Ave undifined Kent, Utah 53127 United States</span>
+                    </div>
+                    <div class="footer-coll-row">
+                        <i class="fa-solid fa-headphones"></i>
+                        <span>Call Us: (+91)-540-025124553</span>
+                    </div>
+                    <div class="footer-coll-row">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Email: sale@Nest.com</span>
+                    </div>
+                    <div class="footer-coll-row">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>Hours: 10:00-18:00, Mon-Sat</span>
+                    </div>
+                </div>
+                <div class="footer-coll">
+                    <h2>Company</h2>
+                    <span>About Us</span>
+                    <span>Delivery Information</span>
+                    <span>Privacy Policy</span>
+                    <span>Terms & Conditions</span>
+                    <span>Contact Us</span>
+                    <span>Support Center</span>
+                    <span>Careers</span>
+                </div>
+                <div class="footer-coll">
+                    <h2>Account</h2>
+                    <span>Sign In</span>
+                    <span>View Cart</span>
+                    <span>My Wishlist</span>
+                    <span>Track My Order</span>
+                    <span>Help Ticket</span>
+                    <span>Shipping Details</span>
+                    <span>Compare PRoducts</span>
+                </div>
+                <div class="footer-coll">
+                    <h2>Corporate</h2>
+                    <span>Become a Vendor</span>
+                    <span>Affiliate Program</span>
+                    <span>Farm Business</span>
+                    <span>Farm Careers</span>
+                    <span>Our Suppliers</span>
+                    <span>Accessability</span>
+                    <span>Promotions</span>
+                </div>
+                <div class="footer-coll">
+                    <h2>Popular</h2>
+                    <span>Milk & Flavoured Milk</span>
+                    <span>Butter & Margarine</span>
+                    <span>Egs & Subtititions</span>
+                    <span>Marmalades</span>
+                    <span>Sour Creams & Deaps</span>
+                    <span>Tea & Combucha</span>
+                    <span>Cheese</span>
+                </div>
+                <div class="footer-coll">
+                    <h2>Install App</h2>
+                    <div class="install-app">
+                        <div class="black-buttons">
+                            <img src="download-applestore.png" alt="">
+                            <img src="download-playstore.png" alt="">
+                        </div>
+                        <span>Secured Payment Gateway</span>
+                    </div>
+                </div>
+
+            </div>
+            <hr>
+            <div class="lower-section">
+                <div class="footer-coll">
+                    <span>&copy; 2022, <span class="color-green"> Nest </span> - HTML Ecommerce Template</span>
+                    <span>All rights reserved</span>
+                </div>
+                <div class="phone-column">
+                    <div class="phone-number">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="numbers">
+                            <span class="green">1900 - 6666</span>
+                            <span>Working 8:00 - 22:00</span>
+                        </div>
+                    </div>
+                    <div class="phone-number">
+                        <i class="fa-solid fa-phone"></i>
+                        <div class="numbers">
+                            <span class="green">1900 - 8888</span>
+                            <span>24/7 Support Center</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="follow-coll">
+                    <div class="follow-icons">
+                        <span> Follow Us </span>
+                        <div class="follow-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="follow-icon"><i class="fa-brands fa-twitter"></i></div>
+                        <div class="follow-icon"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="follow-icon"><i class="fa-brands fa-pinterest-p"></i></div>
+                        <div class="follow-icon"><i class="fa-brands fa-youtube"></i></div>
+                    </div>
+                    <span>Up to 15% discount on yout first subscribe</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- === Pop Up === -->
+        <div id="product-popup" class="popup-hidden">
+            <div class="popup-content">
+                <span id="popup-close">&times;</span>
+                <img id="popup-image" src="" alt="">
+                <h2 id="popup-name"></h2>
+                <p id="popup-description"></p>
+                <p id="popup-price"></p>
+                <div id="popup-rating"></div>
+
+                <div class="review-section">
+                    <div id="user-stars"></div> <!-- stars for user to click -->
+                    <textarea id="user-comment" placeholder="Leave your comment..." rows="3"></textarea>
+                    <button onclick="saveReview()">Save Review</button>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+        // === GLOBAL STATE ===
+        let currentPage = 0;
+        let totalPages = 0;
+        let productsData = [];
+
+        // === SLIDER LOGIC ===
+        const minRange = document.getElementById('min-range');
+        const maxRange = document.getElementById('max-range');
+        const minValue = document.getElementById('min-value');
+        const maxValue = document.getElementById('max-value');
+        const sliderTrack = document.getElementById('slider-track');
+
+        function updateTrack() {
+            const min = parseInt(minRange.value);
+            const max = parseInt(maxRange.value);
+
+            if (min > max - 10) minRange.value = max - 10;
+            if (max < min + 10) maxRange.value = min + 10;
+
+            const percentMin = (minRange.value / 100) * 100;
+            const percentMax = (maxRange.value / 100) * 100;
+
+            sliderTrack.style.left = percentMin + '%';
+            sliderTrack.style.width = (percentMax - percentMin) + '%';
+
+            minValue.textContent = `$${minRange.value}`;
+            maxValue.textContent = `$${maxRange.value}`;
+        }
+
+        minRange.addEventListener('input', updateTrack);
+        maxRange.addEventListener('input', updateTrack);
+        window.addEventListener('load', updateTrack);
+
+        // === PAGINATION FUNCTIONS ===
+        function updateActivePageCircle() {
+            const allPages = document.getElementsByClassName("page-circle");
+            for (let j = 0; j < allPages.length; j++) {
+                allPages[j].classList.remove("active-page-circle");
+            }
+            if (allPages[currentPage]) {
+                allPages[currentPage].classList.add("active-page-circle");
+            }
+        }
+
+        function updateNavButtons() {
+            document.getElementById("prev-btn").disabled = currentPage === 0;
+            document.getElementById("next-btn").disabled = currentPage === totalPages - 1;
+        }
+
+        function navigatePage(direction) {
+            const perPage = Number(document.getElementById("show-nr").value);
+
+            if (direction === 'prev' && currentPage > 0) {
+                currentPage--;
+            } else if (direction === 'next' && currentPage < totalPages - 1) {
+                currentPage++;
+            }
+
+            const start = currentPage * perPage;
+            const end = start + perPage - 1;
+            show_range_of_products(start, end);
+            updateActivePageCircle();
+            updateNavButtons();
+        }
+
+        function switch_page(i, start, end) {
+            currentPage = i;
+            show_range_of_products(start, end);
+
+            const allPages = document.getElementsByClassName("page-circle");
+            for (let j = 0; j < allPages.length; j++) {
+                allPages[j].classList.remove("active-page-circle");
+            }
+            allPages[i].classList.add("active-page-circle");
+            updateNavButtons();
+        }
+
+        function generate_pagination_buttons(nr_of_products, perPage) {
+            totalPages = Math.ceil(nr_of_products / perPage);
+            let content_btns_pages = `<button id="prev-btn" onclick="navigatePage('prev')"><i class="fa-solid fa-arrow-left"></i></button>`;
+
+            for (let i = 0; i < totalPages; i++) {
+                content_btns_pages += `
+                <div class="page-circle" onclick="switch_page(${i}, ${i * perPage}, ${(i + 1) * perPage - 1})">
+                    <span>${i + 1}</span>
+                </div>`;
+            }
+
+            content_btns_pages += `<button id="next-btn" onclick="navigatePage('next')"><i class="fa-solid fa-arrow-right"></i></button>`;
+            document.getElementsByClassName("btns-navigation")[0].innerHTML = content_btns_pages;
+            updateActivePageCircle();
+            updateNavButtons();
+        }
+
+        function load_products_and_setup() {
+            fetch('products-to-be-shown.json')
+                .then(res => res.json())
+                .then(products => {
+                    productsData = products;
+                    const numberOfItems = products.length;
+                    const perPage = Number(document.getElementById("show-nr").value);
+
+                    const span = document.getElementsByClassName("nr-items-found-after-searching")[0];
+                    if (Number(span.textContent)) span.textContent = numberOfItems;
+
+                    show_range_of_products(0, perPage - 1);
+                    generate_pagination_buttons(numberOfItems, perPage);
+                });
+        }
+
+        function show_range_of_products(start, end) {
+            let content = "";
+
+            const numberOfItems = productsData.length;
+            const span = document.getElementsByClassName("nr-items-found-after-searching")[0];
+            if (span) {
+                span.textContent = numberOfItems;
+            }
+
+            productsData.forEach((product, index) => {
+                if (index >= start && index <= end) {
+                    let starsHTML = "";
+                    let fullStars = Math.floor(product.rating);
+
+                    for (let i = 0; i < 5; i++) {
+                        starsHTML += `<i class="fa-solid fa-star" style="color: ${i < fullStars ? 'gold' : 'lightgray'};"></i>`;
+                    }
+
+                    content += `
+                <div class="all-products-element">
+                    <div class="highlight">${product.highlight}</div>
+                    <div onclick="openPopup(${index})" class="all-products-element all-products-element2">
+                        <div class="wishlist-button" data-id="${product.id}" onclick="add_wishlist(event, this, ${index}, ${product.id})">
+                            <i class="fa-regular fa-heart"></i>
+                        </div>
+                        <img src=${product.image.replace(/^url\(['"]?|['"]?\)$/g, '')} alt="">
+                        <span class="details-category">${product.category}</span>
+                        <span class="details-name">${product.name}</span>
+                        <div class="stars">${starsHTML} (${product.rating})</div>
+                        <div class="details-producer"> By &nbsp; <span class="color-green">${product.producer}</span></div>
+                    </div>
+                    <div class="details-price">
+                    <span class="main-price">$${product.price}</span>
+                    <span class="inicial-price"><s>$${product.inicialPrice}</s></span>
+                    <div class="btn-add" onclick="addToCart(${index})">
+                        <i class="fa-solid fa-cart-shopping"></i> Add
+                    </div>
+                    </div>
+                </div>
+                `;
+                }
+
+            });
+
+            document.getElementById("all-products").innerHTML = content;
+
+            restoreWishlistIcons();
+
+
+            const highlights = document.getElementsByClassName("highlight");
+            for (let i = 0; i < highlights.length; i++) {
+                const text = highlights[i].textContent.trim();
+                if (text === "none") {
+                    highlights[i].style.display = "none";
+                } else if (text === "New") {
+                    highlights[i].style.backgroundColor = "rgb(60, 182, 126)";
+                } else if (text === "Sale") {
+                    highlights[i].style.backgroundColor = "rgb(103, 188, 238)";
+                } else if (text === "Hot") {
+                    highlights[i].style.backgroundColor = "rgb(250, 74, 128)";
+                }
+            }
+
+            const span2 = document.getElementsByClassName("nr-items-found-after-searching")[0];
+            const container = document.getElementsByClassName("all-products")[0];
+            if (!Number(span2.textContent)) {
+                container.innerHTML = `
+                    <img class="error404" src="https://static.vecteezy.com/system/resources/previews/008/255/803/non_2x/page-not-found-error-404-system-updates-uploading-computing-operation-installation-programs-system-maintenance-a-hand-drawn-layout-template-of-a-broken-robot-illustration-vector.jpg">
+                `;
+                container.style.display = "flex";
+            } else {
+                container.style.display = "grid";
+            }
+        }
+
+        // === Event Listeners ===
+        document.getElementById("show-nr").addEventListener("change", function () {
+            const perPage = parseInt(this.value);
+            currentPage = 0;
+            show_range_of_products(0, perPage - 1);
+            generate_pagination_buttons(productsData.length, perPage);
+        });
+
+        // === Initial Load ===
+        count_category_quantity(0, "Milks & Dairies");
+        count_category_quantity(1, "Clothing");
+        count_category_quantity(2, "Pet Foods");
+        count_category_quantity(3, "Backing Material");
+        count_category_quantity(4, "Fresh Food");
+        load_products_and_setup();
+        change_nr_items_for_cart();
+
+        // === Adding Deals Of The Day ===
+        function add_deals_of_the_day(pageIndex, index) {
+            let content_details = document.getElementsByClassName("details");
+
+            fetch('products.json')
+                .then(res => res.json())
+                .then(product => {
+                    let starsHTML = "";
+                    let fullStars = Math.floor(product[index].rating);
+
+                    for (let i = 0; i < 5; i++) {
+                        starsHTML += `<i class="fa-solid fa-star" style="color: ${i < fullStars ? 'gold' : 'lightgray'};"></i>`;
+                    }
+                    content_details[pageIndex].innerHTML += `
+                    <span class="details-name height40">${product[index].name}</span>
+                    <div class="stars">${starsHTML} (${product[index].rating})</div>
+                    <div class="details-producer"> By &nbsp <span class="color-green">${product[index].producer}</span></div>
+                    <div class="details-price">
+                        <span class="main-price">$${product[index].price}</span>
+                        <span class="inicial-price"><s>$${product[index].inicialPrice}</s></span>
+                        <a class="btn-add" href=""><i class="fa-solid fa-cart-shopping"></i> Add</a>
+                    </div>
+                    </div>
+                `;
+                });
+        }
+
+        // === Inserting Daily Offers ===
+        add_deals_of_the_day(0, 10);
+        add_deals_of_the_day(1, 16);
+        add_deals_of_the_day(2, 29);
+        add_deals_of_the_day(3, 31);
+
+
+        // === Function For Inserting New Products ===
+        function add_new_products_items(index, insertHr = true) {
+            let new_products_items = document.getElementsByClassName("new-products-items");
+
+            fetch('products.json')
+                .then(res => res.json())
+                .then(product => {
+                    let starsHTML = "";
+                    let fullStars = Math.floor(product[index].rating);
+
+                    for (let i = 0; i < 5; i++) {
+                        starsHTML += `<i class="fa-solid fa-star" style="color: ${i < fullStars ? 'gold' : 'lightgray'};"></i>`;
+                    }
+
+                    new_products_items[0].innerHTML += `
+                    <div class="new-product-container">
+                        <img src=${product[index].image.replace(/^url\(['"]?|['"]?\)$/g, '')} alt="">
+                        <div class="context">
+                            <span class="color-green">${product[index].name}</span>
+                            <span>$${product[index].price}</span>
+                            <span>${starsHTML}</span>
+                        </div>
+                    </div>
+                    ${insertHr ? '<hr>' : ''}
+                `;
+                });
+        }
+
+
+        // === Inserting New Products ===
+        add_new_products_items(10);
+        add_new_products_items(30);
+        add_new_products_items(1, false);
+
+
+        // === Button Filter By Price ===
+        function filter() {
+            const min_price = Number(document.getElementById('min-range').value);
+            const max_price = Number(document.getElementById('max-range').value);
+
+            fetch('/filterPrice', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ min_price, max_price })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.success) load_products_and_setup();
+                });
+        }
+
+        // === Sorting By Category ===
+        function sortBy(category) {
+            currentPage = 0;
+            fetch('/sortCategory', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.success) load_products_and_setup();
+                });
+        }
+
+
+        // === Show Entire List ===
+        function show_entire_list() {
+            fetch('products.json')
+                .then(res => res.json())
+                .then(products => {
+                    productsData = products;
+                    const numberOfItems = products.length;
+                    const perPage = Number(document.getElementById("show-nr").value);
+
+                    const span = document.getElementsByClassName("nr-items-found-after-searching")[0];
+                    if (Number(span.textContent)) span.textContent = numberOfItems;
+
+                    show_range_of_products(0, perPage - 1);
+                    generate_pagination_buttons(numberOfItems, perPage);
+                });
+        }
+
+
+        // === Count Category Quatity ===
+        function count_category_quantity(index, categoryType) {
+
+            let category_milk = document.getElementsByClassName("category-quantity")[index].textContent;
+            fetch('/CountSortCategory', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: categoryType })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementsByClassName("category-quantity")[index].textContent = data.count;
+                    }
+                });
+        }
+
+
+        // === Toggle Dark Mode ===
+        const toggle = document.getElementById('toggle-dark-mode');
+
+
+        toggle.addEventListener('change', () => {
+            document.body.classList.toggle('dark');
+
+            // Saving the preference in localStorage
+            if (document.body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const theme = localStorage.getItem('theme');
+            if (theme === 'dark') {
+                document.body.classList.add('dark');
+            }
+        });
+
+
+        // === Searching ===
+        function search() {
+            fetch('/search', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ string: document.getElementById('item-searched').value, cat: document.getElementById('category-selector').value })
+            }).then(res => res.json())
+                .then(data => {
+                    if (data.success) load_products_and_setup();
+                });
+
+        }
+
+        document.getElementById("item-searched").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                search();
+            }
+        });
+
+
+        // === Changing The Number For Cart
+
+        function change_nr_items_for_cart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            document.getElementsByClassName("cart-counter")[0].textContent = cart.length;
+            if (cart.length === 0) {
+                document.getElementsByClassName("cart-counter")[0].style.display = "none";
+            } else {
+                document.getElementsByClassName("cart-counter")[0].style.display = "flex";
+            }
+        }
+        // Regular page load
+        window.addEventListener('DOMContentLoaded', change_nr_items_for_cart);
+
+        // Restore from cache (back button fix)
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                change_nr_items_for_cart();
+            }
+        });
+
+        // Update if localStorage changes from another tab
+        window.addEventListener('storage', (event) => {
+            if (event.key === 'cart') {
+                change_nr_items_for_cart();
+            }
+        });
+
+
+        // === Adding To Cart ===
+
+        function addToCart(index) {
+            const product = productsData[index];
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            // Copy the product and add quantity 1
+            const productWithQuantity = {
+                ...product,
+                quantity: 1
+            };
+
+            cart.push(productWithQuantity);
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            change_nr_items_for_cart();
+
+            alert(`${product.name} added to cart!`);
+        }
+
+        // === Pop Up ===
+        let currentProductId = null;
+
+        function openPopup(index) {
+            // -- Reload updated productsData from localStorage if exists --
+            const storedProducts = JSON.parse(localStorage.getItem('productsData'));
+            if (storedProducts) {
+                productsData = storedProducts;
+            }
+
+            const product = productsData[index];
+            currentProductId = product.id;
+
+            document.getElementById('product-popup').style.display = 'flex';
+            document.getElementById('popup-image').src = product.image.replace(/^url\(['"]?|['"]?\)$/g, '');
+            document.getElementById('popup-name').textContent = product.name;
+            document.getElementById('popup-description').textContent = product.description || 'No description available.';
+            document.getElementById('popup-price').textContent = `$${product.price}`;
+
+            // Show fixed stars
+            const popupRating = document.getElementById('popup-rating');
+            popupRating.innerHTML = '';
+            const fullStars = Math.floor(product.rating);
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('i');
+                star.className = 'fa-solid fa-star';
+                star.style.color = i < fullStars ? 'gold' : 'lightgray';
+                popupRating.appendChild(star);
+            }
+
+            popupRating.innerHTML += `
+    (${product.rating})
+    `;
+
+            // -- Set up user stars to rate --
+            setupUserStars();
+
+            // -- Load previous comment & rating if exists --
+            loadReview();
+        }
+
+
+        function setupUserStars() {
+            const userStars = document.getElementById('user-stars');
+            userStars.innerHTML = '<div class="your-rating">Your rating: </div>';
+
+            for (let i = 1; i <= 5; i++) {
+                const star = document.createElement('i');
+                star.className = 'fa-solid fa-star';
+                star.style.color = 'lightgray';
+                star.dataset.value = i;
+
+                star.addEventListener('click', function () {
+
+                    const reviews = JSON.parse(localStorage.getItem('productReviews') || '{}');
+                    // -- Check if user already rated this product --
+                    if (reviews[currentProductId]) {
+                        alert('You have already rated this product! ❌');
+                        return;
+                    }
+                    setUserStars(i);
+                });
+
+                userStars.appendChild(star);
+            }
+        }
+
+        function setUserStars(num) {
+            const stars = document.querySelectorAll('#user-stars i');
+            stars.forEach((star, index) => {
+                star.style.color = (index < num) ? 'gold' : 'lightgray';
+            });
+            document.getElementById('user-stars').dataset.rating = num;
+        }
+
+        function saveReview() {
+            if (!currentProductId) return;
+
+            const comment = document.getElementById('user-comment').value;
+            const rating = parseInt(document.getElementById('user-stars').dataset.rating) || 0;
+
+            const reviews = JSON.parse(localStorage.getItem('productReviews') || '{}');
+
+            const existingReview = reviews[currentProductId];
+
+            if (existingReview) {
+                // -- User already rated: update only comment, keep old rating --
+                existingReview.comment = comment;
+                reviews[currentProductId] = existingReview;
+
+                localStorage.setItem('productReviews', JSON.stringify(reviews));
+
+                alert('Comment updated! ✅');
+            } else {
+                // -- First time rating: save comment and rating, and update product rating --
+                reviews[currentProductId] = { comment, rating };
+                localStorage.setItem('productReviews', JSON.stringify(reviews));
+
+                // Update product rating and nrOfRatings
+                const product = productsData.find(p => p.id === currentProductId);
+                if (product && rating > 0) {
+                    const oldTotal = parseFloat(product.rating) * parseInt(product.nrOfRatings);
+                    const newNrOfRatings = parseInt(product.nrOfRatings) + 1;
+                    const newAverage = (oldTotal + rating) / newNrOfRatings;
+
+                    product.rating = newAverage.toFixed(2);
+                    product.nrOfRatings = newNrOfRatings.toString();
+                }
+
+                // Update the popup stars immediately
+                const popupRating = document.getElementById('popup-rating');
+                popupRating.innerHTML = '';
+                const fullStars = Math.floor(product.rating);
+                for (let i = 0; i < 5; i++) {
+                    const star = document.createElement('i');
+                    star.className = 'fa-solid fa-star';
+                    star.style.color = i < fullStars ? 'gold' : 'lightgray';
+                    popupRating.appendChild(star);
+                }
+
+                popupRating.innerHTML += `
+        (${product.rating})
+        `;
+
+                alert('Review saved and rating updated! ✅');
+            }
+        }
+
+
+
+
+
+        function loadReview() {
+            if (!currentProductId) return;
+
+            const reviews = JSON.parse(localStorage.getItem('productReviews') || '{}');
+            const review = reviews[currentProductId];
+
+            if (review) {
+                document.getElementById('user-comment').value = review.comment;
+                setUserStars(review.rating);
+            } else {
+                document.getElementById('user-comment').value = '';
+                setUserStars(0);
+            }
+        }
+
+
+
+        // Close popup when clicking X
+        document.getElementById('popup-close').onclick = function () {
+            document.getElementById('product-popup').style.display = 'none';
+        }
+
+        // === Wish List === 
+        function add_wishlist(event, button, index, id) {
+            event.stopPropagation();
+
+            const icon = button.querySelector('i');
+
+            // Toggle heart state
+            icon.classList.toggle('fa-regular');
+            icon.classList.toggle('fa-solid');
+
+            // Animate pulse
+            icon.classList.add('animate');
+            setTimeout(() => {
+                icon.classList.remove('animate');
+            }, 400); // remove animation class after it ends
+
+            // Save to localStorage
+            toggleWishlistItem(productsData[index].id);
+        }
+
+        function toggleWishlistItem(id) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            id = parseInt(id);
+
+            if (wishlist.includes(id)) {
+                // Remove from wishlist
+                wishlist = wishlist.filter(i => i !== id);
+            } else {
+                // Add to wishlist
+                wishlist.push(id);
+            }
+
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            updateWishlistCounter();
+
+        }
+
+        function restoreWishlistIcons() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            wishlist.forEach(id => {
+                const heart = document.querySelector(`.wishlist-button[data-id="${id}"] i`);
+                if (heart) {
+                    heart.classList.remove('fa-regular');
+                    heart.classList.add('fa-solid');
+                }
+            });
+        }
+
+        function updateWishlistCounter() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const counterElement = document.querySelector('.wishlist-counter');
+
+            if (wishlist.length > 0) {
+                counterElement.textContent = wishlist.length;
+                counterElement.style.display = "flex"; // or "inline-flex", depending on your CSS
+            } else {
+                counterElement.style.display = "none"; // hide if empty
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            updateWishlistCounter();
+        });
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) {
+                updateWishlistCounter();
+            }
+        });
+
+    </script>
+    </body>
+
+</html>

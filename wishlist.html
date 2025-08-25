@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="wishlist.css">
+    <script src="https://kit.fontawesome.com/8e19241979.js" crossorigin="anonymous"></script>
+
+    <!-- Varela Round -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Slab:wght@100..900&family=Varela+Round&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <div class="header">
+        <h2>Wishlist</h2>
+        <input type="text" id="wishlist-search" oninput="searchWishlist()" placeholder="Search your wishlist...">
+    </div>
+    <div class="wishlist-container"></div>
+
+    <div id="product-popup" class="popup-hidden">
+        <div class="popup-content">
+            <span id="popup-close">&times;</span>
+            <img id="popup-image" src="" alt="">
+            <h2 id="popup-name"></h2>
+            <p id="popup-description"></p>
+            <p id="popup-price"></p>
+        </div>
+    </div>
+
+    <script>
+        // === GLOBAL STATE ===
+        let currentPage = 0;
+        let totalPages = 0;
+        let wishlistProducts = [];
+
+
+
+        // === Load and Setup
+        function set_products() {
+            fetch('products.json') // Fetch ALL products
+                .then(res => res.json())
+                .then(allProducts => {
+                    const wishlistIds = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+                    wishlistProducts = allProducts.filter(product => wishlistIds.includes(product.id));
+
+                    let content = "";
+
+                    wishlistProducts.forEach((product, index) => {
+                        let starsHTML = "";
+                        let fullStars = Math.floor(product.rating);
+
+                        for (let i = 0; i < 5; i++) {
+                            starsHTML += `<i class="fa-solid fa-star" style="color: ${i < fullStars ? 'gold' : 'lightgray'};"></i>`;
+                        }
+                        content += `
+                    <div class="all-products-element">
+                        <div class="highlight">${product.highlight}</div>
+                        <div onclick="openPopup(${index})" class="all-products-element all-products-element2">
+                            <div class="wishlist-button" data-id="${product.id}" onclick="remove_wishlist(event, this, ${index}, ${product.id})">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <img src=${product.image.replace(/^url\(['"]?|['"]?\)$/g, '')} alt="">
+                            <span class="details-category">${product.category}</span>
+                            <span class="details-name">${product.name}</span>
+                            <div class="stars">${starsHTML} (${product.rating})</div>
+                            <div class="details-producer"> By &nbsp; <span class="color-green">${product.producer}</span></div>
+                        </div>
+                        <div class="details-price">
+                        <span class="main-price">$${product.price}</span>
+                        <span class="inicial-price"><s>$${product.inicialPrice}</s></span>
+                        <div class="btn-add" onclick="addToCart(${index})">
+                            <i class="fa-solid fa-cart-shopping"></i> Add
+                        </div>
+                        </div>
+                    </div>
+                    `;
+
+                        restoreWishlistIcons();
+                        document.getElementsByClassName("wishlist-container")[0].innerHTML = content;
+
+
+                        const highlights = document.getElementsByClassName("highlight");
+                        for (let i = 0; i < highlights.length; i++) {
+                            const text = highlights[i].textContent.trim();
+                            if (text === "none") {
+                                highlights[i].style.display = "none";
+                            } else if (text === "New") {
+                                highlights[i].style.backgroundColor = "rgb(60, 182, 126)";
+                            } else if (text === "Sale") {
+                                highlights[i].style.backgroundColor = "rgb(103, 188, 238)";
+                            } else if (text === "Hot") {
+                                highlights[i].style.backgroundColor = "rgb(250, 74, 128)";
+                            }
+                        }
+
+                    });
+
+
+                });
+        }
+
+        // === Pop Up ===
+        function openPopup(index) {
+            const product = wishlistProducts[index];
+            document.getElementById('product-popup').style.display = 'flex';
+            document.getElementById('popup-image').src = product.image.replace(/^url\(['"]?|['"]?\)$/g, '');
+            document.getElementById('popup-name').textContent = product.name;
+            document.getElementById('popup-description').textContent = product.description || 'No description available.';
+            document.getElementById('popup-price').textContent = `$${product.price}`;
+        }
+
+        // Close popup when clicking X
+        document.getElementById('popup-close').onclick = function () {
+            document.getElementById('product-popup').style.display = 'none';
+        }
+
+
+        // === SEARCH BAR FUNCTION ===
+        function searchWishlist() {
+            const searchTerm = document.getElementById("wishlist-search").value.toLowerCase();
+            const filtered = wishlistProducts
+                .map((p, idx) => ({ ...p, realIndex: idx })) // Save real index
+                .filter(p => p.name.toLowerCase().includes(searchTerm));
+
+            let content = "";
+
+            filtered.forEach(product => {
+                let starsHTML = "";
+                let fullStars = Math.floor(product.rating);
+
+                for (let i = 0; i < 5; i++) {
+                    starsHTML += `<i class="fa-solid fa-star" style="color: ${i < fullStars ? 'gold' : 'lightgray'};"></i>`;
+                }
+
+                // Highlight search term inside product name
+                const highlightName = product.name.replace(
+                    new RegExp(`(${searchTerm})`, 'gi'),
+                    '<mark>$1</mark>'
+                );
+
+                content += `
+                    <div class="all-products-element">
+                        <div class="highlight">${product.highlight}</div>
+                        <div onclick="openPopup(${product.realIndex})" class="all-products-element all-products-element2">
+                            <div class="wishlist-button" data-id="${product.id}" onclick="remove_wishlist(event, this, ${product.realIndex}, ${product.id})">
+                                <i class="fa-solid fa-heart"></i>
+                            </div>
+                            <img src=${product.image.replace(/^url\(['"]?|['"]?\)$/g, '')} alt="">
+                            <span class="details-category">${product.category}</span>
+                            <span class="details-name">${highlightName}</span> <!-- HERE! -->
+                            <div class="stars">${starsHTML} (${product.rating})</div>
+                            <div class="details-producer"> By &nbsp; <span class="color-green">${product.producer}</span></div>
+                        </div>
+                        <div class="details-price">
+                            <span class="main-price">$${product.price}</span>
+                            <span class="inicial-price"><s>$${product.inicialPrice}</s></span>
+                            <div class="btn-add" onclick="addToCart(${product.realIndex})">
+                                <i class="fa-solid fa-cart-shopping"></i> Add
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementsByClassName("wishlist-container")[0].innerHTML = content;
+
+            const highlights = document.getElementsByClassName("highlight");
+            for (let i = 0; i < highlights.length; i++) {
+                const text = highlights[i].textContent.trim();
+                if (text === "none") {
+                    highlights[i].style.display = "none";
+                } else if (text === "New") {
+                    highlights[i].style.backgroundColor = "rgb(60, 182, 126)";
+                } else if (text === "Sale") {
+                    highlights[i].style.backgroundColor = "rgb(103, 188, 238)";
+                } else if (text === "Hot") {
+                    highlights[i].style.backgroundColor = "rgb(250, 74, 128)";
+                }
+            }
+
+
+        }
+
+
+        // === Wish List === 
+        function remove_wishlist(event, button, index, id) {
+            event.stopPropagation();
+
+            const icon = button.querySelector('i');
+
+            // Toggle heart state
+            icon.classList.toggle('fa-regular');
+            icon.classList.toggle('fa-solid');
+
+            // Animate pulse
+            icon.classList.add('animate');
+            setTimeout(() => {
+                icon.classList.remove('animate');
+            }, 400); // remove animation class after it ends
+
+            // Save to localStorage
+            toggleWishlistItem(wishlistProducts[index].id);
+            set_products();
+            document.getElementById("wishlist-search").value = "";
+        }
+
+        function toggleWishlistItem(id) {
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            id = parseInt(id);
+
+            if (wishlist.includes(id)) {
+                // Remove from wishlist
+                wishlist = wishlist.filter(i => i !== id);
+            }
+
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+
+        function restoreWishlistIcons() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+            wishlist.forEach(id => {
+                const heart = document.querySelector(`.wishlist-button[data-id="${id}"] i`);
+                if (heart) {
+                    heart.classList.remove('fa-regular');
+                    heart.classList.add('fa-solid');
+                }
+            });
+        }
+
+        set_products();
+
+    </script>
+
+</body>
+
+</html>

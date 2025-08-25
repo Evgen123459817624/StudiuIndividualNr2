@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="cart.css">
+  <script src="https://kit.fontawesome.com/8e19241979.js" crossorigin="anonymous"></script>
+  <title>Document</title>
+
+  <!-- Varela Round -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto+Slab:wght@100..900&family=Varela+Round&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+  <div class="wrapper">
+    <h2>COȘ DE CUMPĂRĂTURI</h2>
+    <table id="cart-table">
+      <colgroup>
+        <col class="col-image">
+        <col class="col-product">
+        <col class="col-price">
+        <col class="col-quantity">
+        <col class="col-sum">
+        <col class="col-remove">
+      </colgroup>
+      <thead class="cart-head">
+        <tr>
+          <th>&nbsp;</th>
+          <th>Produsul</th>
+          <th>Preț unitate</th>
+          <th class="th-quantity-controls">Cantitate</th>
+          <th>Suma</th>
+          <th>Șterge</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body">
+        <!-- to be added from the script -->
+      </tbody>
+    </table>
+    <div class="btn-final-purchase">
+      <!-- to be added from the script -->
+    </div>
+
+  </div>
+
+  <script>
+    function renderCart() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const tableBody = document.getElementById("cart-body");
+
+      if (cart.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="6" class="empty-cart">Coșul e gol 🛒</td></tr>`;
+        return;
+      }
+
+      let tableHTML = "";
+
+
+      cart.forEach((item, index) => {
+        const price = Number(item.price);
+        const quantity = Number(item.quantity);
+        const total = (price * quantity).toFixed(2);
+        console.log(price);
+
+        const cleanImageUrl = item.image.replace(/^url\(['"]?(.+?)['"]?\)$/, '$1');
+        tableHTML += `
+              <tr>
+                <td><img src="${cleanImageUrl}"></td>
+                <td>${item.name}</td>
+                <td>$${price}</td>
+                <td>
+                  <div class="quantity-controls">
+                    <button onclick="decreaseQuantity(${index})">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="increaseQuantity(${index})">+</button>
+                  </div>
+                </td>
+                <td>$${total}</td>
+                <td class="item-remove">
+                    <div class="icon-wrapper" onclick="remove_row(${index})">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                </td>
+              </tr>
+            `;
+      });
+
+      let totalSum = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+
+      tableHTML += `
+            <tr class="total-row">
+              <td colspan="4" style="text-align: right; font-weight: bold;">Total:</td>
+              <td style="font-weight: bold;">$${totalSum.toFixed(2)}</td>
+              <td></td>
+            </tr>
+          `;
+
+      let btn_buy = `
+          <div class="btn-purchase"><a href="purchase.html"> Purchase </a></div>
+          `;
+
+      document.getElementsByClassName("btn-final-purchase")[0].innerHTML = btn_buy;
+      tableBody.innerHTML = tableHTML;
+    };
+
+    window.addEventListener("DOMContentLoaded", renderCart);
+
+
+    function remove_row(index) {
+      const table = document.getElementById("cart-body");
+      const row = table.children[index];
+
+      row.classList.add("fade-out");
+
+      setTimeout(() => {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (index > -1 && index < cart.length) {
+          cart.splice(index, 1);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }, 800);
+    }
+
+    function increaseQuantity(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      if (index > -1 && index < cart.length) {
+        if (!cart[index].quantity) {
+          cart[index].quantity = 1;
+        }
+        cart[index].quantity++;
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart(); // Update the table
+    }
+
+    function decreaseQuantity(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      if (index > -1 && index < cart.length) {
+        if (!cart[index].quantity) {
+          cart[index].quantity = 1;
+        }
+        if (cart[index].quantity > 1) {
+          cart[index].quantity--;
+        }
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart(); // Update the table
+    }
+
+  </script>
+
+</body>
+
+</html>
